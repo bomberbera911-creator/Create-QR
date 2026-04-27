@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sınırsız QR Kod Oluşturucu</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- qrcode.js kütüphanesi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome (İkonlar için) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QR Oluşturucu</h1>
+            <p>Linklerinizi süresiz QR kodlara dönüştürün, kaydedin ve yönetin.</p>
+        </header>
+
+        <main>
+            <!-- QR Oluşturma Formu -->
+            <section class="generator-section card">
+                <h2>Yeni QR Kod</h2>
+                <form id="qr-form">
+                    <div class="input-group">
+                        <label for="qr-url">Link (URL)</label>
+                        <input type="url" id="qr-url" placeholder="https://ornek.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="qr-name">QR Kod Adı</label>
+                        <input type="text" id="qr-name" placeholder="Örn: Menü Linki, Portfolyo..." required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-qrcode"></i> Oluştur ve Kaydet
+                    </button>
+                </form>
+            </section>
+
+            <!-- Kaydedilmiş QR Kodlar -->
+            <section class="saved-section">
+                <h2>Kaydedilen QR Kodlar</h2>
+                <div id="qr-list" class="qr-grid">
+                    <!-- QR kodlar JavaScript ile buraya eklenecek -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Düzenleme Modalı -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn">&times;</span>
+            <h2>QR Kodu Düzenle</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="input-group">
+                    <label for="edit-url">Link (URL)</label>
+                    <input type="url" id="edit-url" required>
+                </div>
+                <div class="input-group">
+                    <label for="edit-name">QR Kod Adı</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-save"></i> Güncelle
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
